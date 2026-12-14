@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e6">
+<title>12/31 저녁, 어디서 먹을까 · 장소 투표</title>
+<meta name="description" content="12월 31일(목) 퇴근 후 저녁 장소를 고르는 투표 페이지. 닉네임을 적고 1인 2곳까지 선택하세요.">
+<meta property="og:title" content="12/31 저녁, 어디서 먹을까">
+<meta property="og:description" content="닉네임 적고 1인 2곳까지 골라 주세요. 레니 LP바 가기 전 저녁 식사 장소 투표.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f1e6;
+    --paper-2:#fffdf8;
+    --paper-3:#efe6d5;
+    --ink:#241f19;
+    --ink-soft:#4a4238;
+    --muted:#7c7062;
+    --line:#ded2bd;
+    --accent:#8c3b2e;
+    --accent-deep:#6f2b21;
+    --accent-soft:#f2e2da;
+    --gold:#a9863f;
+    --ok:#3f6b4f;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(60,44,24,.06), 0 10px 26px -18px rgba(60,44,24,.5);
+    --serif:"Gowun Batang","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+    --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 500px at 50% -240px, #fffaf0 0%, rgba(255,250,240,0) 70%),
+      repeating-linear-gradient(90deg, rgba(160,130,90,.035) 0 1px, transparent 1px 7px),
+      var(--paper);
+    line-height:1.55;
+    /* 어떤 배지·고정 바도 마지막 내용을 가리지 않도록 아래 여백을 넉넉히 둔다 */
+    padding-bottom:calc(132px + env(safe-area-inset-bottom));
+    word-break:keep-all;
+  }
+  a{color:var(--accent)}
+  button{font-family:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+
+  /* ---------- header ---------- */
+  header.masthead{padding:30px 0 6px;text-align:center}
+  .eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0 0 12px}
+  .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px;color:var(--gold)}
+  .rule::before,.rule::after{content:"";height:1px;width:46px;background:linear-gradient(90deg,transparent,var(--line))}
+  .rule::after{background:linear-gradient(90deg,var(--line),transparent)}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,6.2vw,36px);margin:0 0 8px;letter-spacing:-.01em;line-height:1.3}
+  .subtitle{font-family:var(--serif);font-weight:600;font-size:clamp(15.5px,4.2vw,18.5px);color:var(--accent-deep);letter-spacing:.01em;line-height:1.45;margin:0 0 14px}
+  .meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px 12px;margin:0;color:var(--muted);font-size:13px}
+  .chip-deadline{gap:6px;background:var(--accent-soft);color:var(--accent-deep);font-weight:700;font-size:12.5px;line-height:1.5;padding:4px 11px;border-radius:99px;white-space:nowrap}
+  .chip-deadline.closed{background:#efe0dc;color:#8a3a2c}
+  .chip-status{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+  .chip-status i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+  .chip-status.closed i{background:var(--accent)}
+  .chip-status.closed{color:var(--accent)}
+
+  .banner{display:none;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#fdf6e3;border:1px solid #e7d7b4;color:#6d5620;font-size:12.5px;line-height:1.55}
+  .banner.show{display:block}
+  .banner b{font-weight:700}
+  .banner.closed{background:#fbeaea;border-color:#e6c3c0;color:#7d2f27}
+  .banner.closed b{color:#6f2119}
+
+  /* ---------- tabs ---------- */
+  .tabs{position:sticky;top:0;z-index:20;margin:18px 0 0;padding:10px 0;background:linear-gradient(var(--paper) 70%,rgba(247,241,230,.86));backdrop-filter:blur(6px)}
+  .tablist{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--paper-3);border-radius:999px;max-width:420px;margin:0 auto;border:1px solid rgba(160,130,90,.14)}
+  .tablist button{appearance:none;border:0;background:transparent;border-radius:999px;padding:10px 8px;font-size:13.5px;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+  .tablist button[aria-selected="true"]{background:var(--paper-2);color:var(--accent-deep);font-weight:700;box-shadow:0 1px 3px rgba(70,50,25,.12)}
+  .tablist .count{font-weight:400;color:var(--muted);font-size:12px}
+
+  /* ---------- name card ---------- */
+  .namecard{margin:20px 0 0;padding:16px 16px 14px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--paper-2),#fdf9f0);box-shadow:var(--shadow)}
+  .namecard label{display:block;font-size:12px;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+  .namecard .row{display:flex;gap:10px;align-items:center}
+  .namecard input{flex:1;min-width:0;font-family:var(--sans);font-size:16px;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+  .namecard input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,134,63,.16)}
+  .namecard input:disabled{background:var(--paper-3);color:var(--muted);cursor:not-allowed}
+  .hint{margin:8px 0 0;font-size:12px;color:var(--muted)}
+
+  /* ---------- intro ---------- */
+  .intro{margin:24px 0 4px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .intro h2{font-family:var(--serif);font-size:19px;margin:0;font-weight:700}
+  .intro p{margin:0;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){.intro{flex-direction:column;align-items:flex-start;gap:3px}.intro p{font-size:11.5px}}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0 0}
+  @media (min-width:720px){.grid{grid-template-columns:1fr 1fr;gap:20px}}
+
+  .card{position:relative;display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;text-align:left}
+  .card:hover{transform:translateY(-2px);border-color:#cdbda1}
+  .card:focus-visible{outline:3px solid rgba(140,59,46,.35);outline-offset:2px}
+  .card[data-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 2px rgba(140,59,46,.16),var(--shadow)}
+  .card:active{transform:translateY(0)}
+
+  .photo{position:relative;background:linear-gradient(160deg,#efe6d5,#e5d9c2);aspect-ratio:720/450;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+  .card:hover .photo img{transform:scale(1.02)}
+  .photo .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:var(--serif);font-size:14px;color:#8b7a5f}
+  .photo.noimg .fallback{display:flex}
+  .photo.noimg img{display:none}
+  .num{position:absolute;left:10px;top:10px;background:rgba(36,31,25,.62);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:99px;backdrop-filter:blur(2px)}
+  .pick-badge{position:absolute;right:10px;top:10px;display:none;align-items:center;gap:5px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px 4px 8px;border-radius:99px;box-shadow:0 3px 10px -3px rgba(110,40,30,.7)}
+  .card[data-selected="true"] .pick-badge{display:inline-flex}
+  .pick-dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);background:#fff;position:absolute;right:10px;bottom:-11px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(70,50,25,.15);transition:background .15s,border-color .15s}
+  .pick-dot svg{width:12px;height:12px;fill:none;stroke:transparent;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .card[data-selected="true"] .pick-dot{background:var(--accent);border-color:var(--accent)}
+  .card[data-selected="true"] .pick-dot svg{stroke:#fff}
+
+  .card-body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .card-title{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.35;margin:0;color:var(--ink)}
+  .card-sub{margin:0;font-size:12.5px;color:var(--accent-deep);font-weight:500}
+  .card-desc{margin:2px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.6}
+  .walk{display:inline-flex;align-items:center;gap:6px;margin:4px 0 0;align-self:flex-start;font-size:12px;font-weight:500;color:#5f5a3f;background:#f4efe0;border:1px solid #e4dcc6;padding:4px 10px;border-radius:99px}
+  .walk b{font-weight:700;color:#4a4530}
+  .walk-note{font-size:11.5px;color:var(--muted);margin:5px 0 0}
+  .card-foot{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .mapbtn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#fff;background:#03c75a;border-radius:10px;padding:9px 13px;text-decoration:none;line-height:1.2;box-shadow:0 2px 8px -4px rgba(3,130,60,.9)}
+  .mapbtn:hover{background:#02b351}
+  .mapbtn svg{width:12px;height:12px;fill:currentColor}
+  .votes-inline{font-size:12px;color:var(--muted);white-space:nowrap}
+
+  /* ---------- 투표 완료 (본문 흐름 · 고정 바 없음) ---------- */
+  .submitcard{margin:22px 0 0;padding:16px 16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--paper-2),#fdf9f0);box-shadow:var(--shadow)}
+  .submit-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;min-width:0}
+  .submit-count{font-size:13.5px;color:var(--ink-soft);line-height:1.4}
+  .submit-count b{font-size:17px;color:var(--accent-deep);font-weight:700;margin-right:2px}
+  .submit-count small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .dots{display:flex;gap:5px;flex:0 0 auto}
+  .dots i{width:26px;height:7px;border-radius:99px;background:var(--paper-3);border:1px solid rgba(160,130,90,.25)}
+  .dots i.on{background:var(--accent);border-color:var(--accent)}
+  .submit-btn{display:block;width:100%;appearance:none;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:17px;font-weight:700;letter-spacing:.01em;padding:18px 20px;min-height:62px;cursor:pointer;transition:background .15s,opacity .15s;box-shadow:0 8px 20px -10px rgba(110,45,35,.95)}
+  .submit-btn:hover{background:var(--accent-deep)}
+  .submit-btn:disabled{background:#c9beb0;color:#fff;cursor:not-allowed;box-shadow:none}
+  .submit-hint{margin:10px 0 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.55}
+  .submit-hint.warn{color:var(--accent-deep);font-weight:500}
+
+  /* ---------- results ---------- */
+  .result{margin:22px 0 0}
+  .result-summary{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+  .stat{flex:1 1 120px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+  .stat b{font-family:var(--serif);font-size:22px;color:var(--accent-deep)}
+  .rank-row{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;overflow:hidden}
+  .rank-head{display:flex;align-items:baseline;gap:10px}
+  .rank-no{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--gold);min-width:26px}
+  .rank-name{font-family:var(--serif);font-weight:700;font-size:16px;flex:1;min-width:0}
+  .rank-votes{font-size:13px;font-weight:700;color:var(--accent-deep);white-space:nowrap}
+  .bar{margin-top:9px;height:8px;border-radius:99px;background:var(--paper-3);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b4705f,var(--accent));transition:width .4s ease}
+  .rank-sub{margin:6px 0 0;font-size:12px;color:var(--muted)}
+  .result-empty{background:var(--paper-2);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);font-size:13px}
+  .result-note{margin:16px 0 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+  .refresh-row{display:flex;justify-content:center;gap:10px;margin:16px 0 0;flex-wrap:wrap}
+  .refresh{appearance:none;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);border-radius:99px;padding:11px 20px;font-size:13px;cursor:pointer;min-height:44px}
+  .refresh.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(30,24,18,.5);padding:0}
+  .modal.show{display:flex}
+  @media (min-width:640px){.modal{align-items:center;padding:24px}}
+  .sheet{background:var(--paper-2);width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(30,20,10,.4);max-height:88vh;overflow:auto}
+  @media (min-width:640px){.sheet{border-radius:18px;padding-bottom:18px}}
+  .sheet h3{font-family:var(--serif);font-size:18px;margin:0 0 6px}
+  .sheet .lead{margin:0 0 14px;font-size:13px;color:var(--ink-soft);line-height:1.6}
+  .cf-name{background:var(--paper-3);border-radius:10px;padding:10px 12px;font-size:13px;margin:0 0 12px}
+  .cf-name b{color:var(--accent-deep);font-size:14px}
+  .cf-list{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:8px}
+  .cf-list li{display:flex;align-items:center;gap:10px;font-size:13.5px}
+  .cf-list img{width:52px;height:39px;object-fit:cover;border-radius:6px;flex:0 0 auto}
+  .cf-list .cfell{min-width:0}
+  .cf-list b{display:block;font-family:var(--serif);font-size:14.5px}
+  .cf-list small{color:var(--muted);font-size:11.5px}
+  .cf-actions{display:flex;gap:10px}
+  .cf-actions button{flex:1;appearance:none;border-radius:12px;padding:15px 10px;font-size:15px;font-weight:700;cursor:pointer;min-height:52px}
+  .cf-back{background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft)}
+  .cf-go{background:var(--accent);border:0;color:#fff}
+  .cf-go:disabled{opacity:.6;cursor:wait}
+  .cf-warn{margin:12px 0 0;font-size:11.5px;color:var(--muted);text-align:center}
+
+  /* ---------- toast ---------- */
+  #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 36px);max-width:420px}
+  .toast{background:rgba(36,31,25,.92);color:#fff;font-size:12.5px;line-height:1.5;padding:10px 16px;border-radius:99px;box-shadow:0 8px 24px -10px rgba(0,0,0,.6);animation:tin .18s ease;text-align:center}
+  .toast.bad{background:#8c3b2e}
+  @keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  footer.foot{margin:34px 0 0;padding:0 0 12px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.7}
+
+  /* ---------- 인쇄 · 캡처 ---------- */
+  @media print{
+    html,body{background:#fff}
+    body{padding-bottom:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .tabs{position:static;background:none;backdrop-filter:none}
+    .grid{grid-template-columns:1fr 1fr}
+    .card{break-inside:avoid;page-break-inside:avoid}
+    #toast,.modal{display:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Dinner · 12 / 31</p>
+    <div class="rule"></div>
+    <h1 id="title">12/31 저녁, 어디서 먹을까</h1>
+    <p class="subtitle" id="subtitle">레니 LP바 가기 전 저녁 · 1인 2곳까지</p>
+    <p class="meta">
+      <span class="chip-status" id="statusChip"><i></i><span id="statusText">투표 열림</span></span>
+      <span id="roundLabel">2026-12-31 저녁</span>
+      <span id="slotChip">4곳</span>
+      <span class="chip-deadline" id="deadlineChip">마감 12/14(월) 23:59</span>
+    </p>
+    <div class="banner" id="previewBanner"><b>미리보기 상태입니다.</b> Apps Script 웹 앱 주소(<code>API_URL</code>)를 넣기 전이라, 지금 누르는 투표는 이 브라우저 안에서만 체험됩니다.</div>
+    <div class="banner" id="errorBanner"><b>연결이 잠깐 끊겼습니다.</b> <span id="errorText">새로 고쳐 주세요.</span></div>
+    <div class="banner closed" id="closedBanner"><b>투표가 마감되었습니다.</b> <span id="closedText">아래 결과 탭에서 순위를 볼 수 있어요.</span></div>
+  </header>
+
+  <nav class="tabs" aria-label="투표 / 결과">
+    <div class="tablist" role="tablist">
+      <button role="tab" id="tabVote" aria-selected="true" aria-controls="paneVote">투표하기</button>
+      <button role="tab" id="tabResult" aria-selected="false" aria-controls="paneResult">결과 <span class="count" id="resultCount"></span></button>
+    </div>
+  </nav>
+
+  <section id="paneVote">
+    <div class="namecard">
+      <label for="nameInput">닉네임</label>
+      <div class="row">
+        <input id="nameInput" type="text" maxlength="20" placeholder="예: 서연" autocomplete="nickname" enterkeyhint="done">
+      </div>
+      <p class="hint">같은 닉네임으로 다시 투표하면 <b>이전 표가 새 표로 바뀝니다.</b></p>
+    </div>
+
+    <div class="intro">
+      <h2>어디서 먹을까요?</h2>
+      <p>카드를 누르면 선택 · 다시 누르면 해제 · <b>1인 <span id="maxInline">2</span>곳까지</b></p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="walk-note" style="margin-top:14px">거리는 <b>레니 LP MUSIC BAR(서초구 논현로 117, 소정빌딩 2층)</b>에서 도보 기준이에요. 표시된 거리는 지도 경로 기준이라 실제와 조금 다를 수 있어요.</p>
+
+    <div class="submitcard" id="submitCard">
+      <div class="submit-head">
+        <span class="submit-count"><b id="selCount">0</b> / <span id="maxCount">2</span> 선택
+          <small id="selNames">아직 고른 곳이 없어요</small>
+        </span>
+        <div class="dots" id="selDots"><i></i><i></i></div>
+      </div>
+      <button class="submit-btn" id="submitBtn" disabled>투표 완료</button>
+      <p class="submit-hint" id="submitHint">한 곳만 골라도 괜찮아요. 누르면 확인 창이 한 번 뜹니다.</p>
+    </div>
+  </section>
+
+  <section id="paneResult" hidden>
+    <div class="result">
+      <div class="result-summary">
+        <div class="stat"><span>참여</span><b><span id="statPeople">0</span>명</b></div>
+        <div class="stat"><span>총 표</span><b><span id="statVotes">0</span>표</b></div>
+        <div class="stat"><span>후보</span><b><span id="statItems">4</span>곳</b></div>
+      </div>
+      <div id="rankList"></div>
+      <p class="result-note">순위와 득표수만 보여 드려요. 누가 어디에 투표했는지는 공개하지 않습니다.<br>동점은 공동 순위로 표시됩니다.</p>
+      <div class="refresh-row">
+        <button class="refresh primary" id="backBtn">투표 화면으로</button>
+        <button class="refresh" id="refreshBtn">새로고침</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span id="footRound">2026-12-31 저녁 장소 투표</span>
+  </footer>
+</div>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+  <div class="sheet">
+    <h3 id="cfTitle">이대로 투표할까요?</h3>
+    <p class="lead">투표 완료를 누르면 저장됩니다. 마음이 바뀌면 같은 닉네임으로 다시 투표해 덮어쓸 수 있어요.</p>
+    <p class="cf-name">닉네임 <b id="cfName">-</b></p>
+    <ul class="cf-list" id="cfList"></ul>
+    <div class="cf-actions">
+      <button class="cf-back" id="cfCancel">다시 고르기</button>
+      <button class="cf-go" id="cfGo">완료</button>
+    </div>
+    <p class="cf-warn">완료를 누르면 바로 집계됩니다.</p>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   · Apps Script 웹 앱으로 열면 google.script.run 으로 서버와 바로 통신합니다. (CORS 없음)
+   · 정적 호스팅(Netlify 등)에 올리면 아래 API_URL 로 fetch 합니다.
+   ============================================================ */
+const API_URL = "https://script.google.com/macros/s/AKfycbwcNJdFPS8PAI0UY1mVpfy8vKhJDYZ759_iu_4jbG8W2XVpyyM3NmCsgL35dULTdYba/exec";
+
+const DEFAULT_DATA = {
+  ok: true,
+  round: "2026-12-31 저녁",
+  title: "12/31 저녁, 어디서 먹을까",
+  subtitle: "레니 LP바 가기 전 저녁 · 1인 2곳까지",
+  maxVotes: 2,
+  status: "OPEN",
+  deadline: "2026-12-14 23:59",
+  deadlinePassed: false,
+  items: [
+    { no: 1, category: "", title: "포시즌키친 양재천점", sub: "양식 · 이탈리안/브런치", desc: "", link: "https://m.place.naver.com/restaurant/1775236046/home", image: "images/item-01.jpg", votes: 0 },
+    { no: 2, category: "", title: "도화재", sub: "퓨전 한식 · 다이닝", desc: "", link: "https://m.place.naver.com/restaurant/1614443393/home", image: "images/item-02.jpg", votes: 0 },
+    { no: 3, category: "", title: "에베레스트 레스토랑 양재점", sub: "인도 · 네팔 음식", desc: "", link: "https://m.place.naver.com/restaurant/1927679596/home", image: "images/item-03.jpg", votes: 0 },
+    { no: 4, category: "", title: "리틀올리브 서울", sub: "스페인 음식 · 타파스/빠에야", desc: "", link: "https://m.place.naver.com/restaurant/1377331574/home", image: "images/item-04.jpg", votes: 0 }
+  ],
+  totalBallots: 0,
+  totalVotes: 0
+};
+
+/* ---------- 서버 연결 ---------- */
+const runner = (window.google && google.script && google.script.run) ? google.script.run : null;
+const isPreview = !runner && (!API_URL || new URLSearchParams(location.search).has("demo"));
+
+function callServer(fn, arg){
+  return new Promise((resolve, reject) => {
+    let chain = runner.withSuccessHandler(resolve).withFailureHandler(reject);
+    chain = arg === undefined ? chain[fn]() : chain[fn](arg);
+  });
+}
+async function getState(){
+  if (runner) return await callServer("apiGetState");
+  const res = await fetch(API_URL + "?t=" + Date.now(), { method: "GET", redirect: "follow" });
+  return await res.json();
+}
+async function postVote(payload){
+  if (runner) return await callServer("apiVote", payload);
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload),
+    redirect: "follow"
+  });
+  return await res.json();
+}
+
+/* ---------- 상태 ---------- */
+const state = {
+  round: "", title: "", subtitle: "", maxVotes: 2, status: "OPEN",
+  deadline: "", deadlinePassed: false, items: [],
+  totalBallots: 0, totalVotes: 0
+};
+let selected = new Set();
+let busy = false;
+
+const el = (id) => document.getElementById(id);
+const grid = el("grid");
+const toastBox = el("toast");
+
+/* 사진 주소: 시트에 'images/item-01.jpg' 처럼 상대 경로로 적혀 있어도
+   Apps Script 웹 앱에서 열리도록 절대 주소로 바꿔 준다. */
+const IMG_BASE = "";  /* 같은 사이트 폴더 기준 상대 경로 — 어느 호스팅(GitHub Pages·Netlify)에서든 자기 사진을 불러온다 */
+function imgSrc(v){
+  const s = String(v || "").trim();
+  if (!s) return "";
+  if (/^(https?:|data:)/i.test(s)) return s;
+  return IMG_BASE + s.replace(/^\.?\//, "");
+}
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+const pad2 = (n) => String(n).padStart(2, "0");
+
+/* ---------- 마감일 ---------- */
+function deadlineParts(v){
+  const m = /^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})(?:[ T]+(\d{1,2}):(\d{1,2}))?/.exec(String(v == null ? "" : v).trim());
+  if (!m) return null;
+  return { y:+m[1], mo:+m[2], d:+m[3], h:m[4] === undefined ? 23 : +m[4], mi:m[5] === undefined ? 59 : +m[5] };
+}
+function deadlineMs(v){
+  const p = deadlineParts(v);
+  if (!p) return null;
+  return Date.UTC(p.y, p.mo - 1, p.d, p.h - 9, p.mi); // KST → UTC
+}
+function deadlinePassedNow(){
+  const ms = deadlineMs(state.deadline);
+  return ms != null && Date.now() >= ms;
+}
+function deadlineLabel(v){
+  const p = deadlineParts(v);
+  if (!p) return "";
+  const wd = "일월화수목금토"[new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay()];
+  return "마감 " + p.mo + "/" + p.d + "(" + wd + ") " + pad2(p.h) + ":" + pad2(p.mi);
+}
+function isOpen(){
+  return String(state.status).toUpperCase() === "OPEN" && !state.deadlinePassed && !deadlinePassedNow();
+}
+
+/* ---------- 선택 저장 ---------- */
+const selKey = () => "dinner1231:sel:" + (state.round || "default");
+function loadSelection(){
+  try {
+    const arr = JSON.parse(localStorage.getItem(selKey()) || "[]");
+    selected = new Set(arr.filter(n => state.items.some(i => i.no === n)));
+  } catch (e) { selected = new Set(); }
+}
+function saveSelection(){
+  try { localStorage.setItem(selKey(), JSON.stringify([...selected])); } catch (e) {}
+}
+function loadName(){
+  try { return localStorage.getItem("dinner1231:name") || ""; } catch (e) { return ""; }
+}
+function saveName(v){
+  try { localStorage.setItem("dinner1231:name", v); } catch (e) {}
+}
+
+/* ---------- 그리기 ---------- */
+function applyState(data, opts){
+  const src = data || {};
+  state.round = src.round || state.round || DEFAULT_DATA.round;
+  state.title = src.title || DEFAULT_DATA.title;
+  state.subtitle = src.subtitle || "";
+  state.maxVotes = Math.max(1, Number(src.maxVotes || 2));
+  state.status = src.status || "OPEN";
+  state.deadline = src.deadline || "";
+  state.deadlinePassed = !!src.deadlinePassed;
+  const list = src.items || src.books || [];
+  state.items = list.map(b => ({
+    no: Number(b.no),
+    category: b.category || "",
+    title: b.title || "",
+    sub: b.sub || "",
+    desc: b.desc || "",
+    link: b.link || "",
+    image: imgSrc(b.image),
+    dist: b.dist || "",
+    votes: Number(b.votes || 0)
+  }));
+  state.totalBallots = Number(src.totalBallots || 0);
+  state.totalVotes = Number(src.totalVotes || 0);
+  if (!opts || !opts.keepSelection) loadSelection();
+  renderAll();
+}
+
+function renderHeader(){
+  el("title").textContent = state.title || DEFAULT_DATA.title;
+  const sub = String(state.subtitle || "").trim();
+  el("subtitle").textContent = sub;
+  el("subtitle").hidden = !sub;
+  el("roundLabel").textContent = state.round || "";
+  el("slotChip").textContent = state.items.length + "곳";
+  el("maxInline").textContent = String(state.maxVotes);
+  el("maxCount").textContent = String(state.maxVotes);
+  el("footRound").textContent = (state.round || "") + " 장소 투표";
+
+  const open = isOpen();
+  const chip = el("statusChip");
+  chip.classList.toggle("closed", !open);
+  el("statusText").textContent = open ? "투표 열림" : "투표 마감";
+
+  const dl = el("deadlineChip");
+  if (state.deadline) {
+    dl.textContent = deadlineLabel(state.deadline);
+    dl.hidden = false;
+    dl.classList.toggle("closed", !open);
+  } else {
+    dl.hidden = true;
+  }
+
+  el("previewBanner").classList.toggle("show", isPreview);
+  el("closedBanner").classList.toggle("show", !open);
+  el("nameInput").disabled = !open;
+  el("resultCount").textContent = state.totalBallots ? "(" + state.totalBallots + ")" : "";
+}
+
+function renderSelectionBar(){
+  const max = state.maxVotes;
+  el("selCount").textContent = String(selected.size);
+  el("maxCount").textContent = String(max);
+  const dots = el("selDots");
+  dots.innerHTML = "";
+  for (let i = 0; i < max; i++) {
+    const d = document.createElement("i");
+    if (i < selected.size) d.className = "on";
+    dots.appendChild(d);
+  }
+  el("maxInline").textContent = String(max);
+
+  const picked = state.items.filter(b => selected.has(b.no)).map(b => b.title);
+  el("selNames").textContent = picked.length ? picked.join(" · ") : "아직 고른 곳이 없어요";
+
+  const open = isOpen();
+  const btn = el("submitBtn");
+  btn.disabled = !open || selected.size === 0 || busy;
+  const hint = el("submitHint");
+  if (!open) {
+    hint.textContent = "투표가 마감되어 새로 저장할 수 없어요.";
+    hint.classList.add("warn");
+  } else if (selected.size === 0) {
+    hint.textContent = "한 곳만 골라도 괜찮아요. 누르면 확인 창이 한 번 뜹니다.";
+    hint.classList.remove("warn");
+  } else {
+    hint.textContent = "누르면 확인 창이 한 번 뜨고, '완료'를 누르면 저장됩니다.";
+    hint.classList.remove("warn");
+  }
+}
+
+function cardHtml(b){
+  const on = selected.has(b.no);
+  const src = b.image || "";
+  const link = /^https?:\/\//i.test(b.link || "") ? b.link : "";
+  const dist = b.dist || "";
+  return '' +
+    '<article class="card" tabindex="0" data-no="' + b.no + '" data-selected="' + on + '" aria-label="' + esc(b.title) + ' · 카드를 누르면 선택, 다시 누르면 해제">' +
+      '<div class="photo' + (src ? "" : " noimg") + '">' +
+        (src ? '<img src="' + esc(src) + '" alt="' + esc(b.title) + ' 사진" loading="lazy">' : '') +
+        '<span class="fallback">' + esc(b.title) + '</span>' +
+        '<span class="num">' + (b.no < 10 ? "0" + b.no : b.no) + '</span>' +
+        '<span class="pick-badge">내 선택</span>' +
+        '<span class="pick-dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<h3 class="card-title">' + esc(b.title) + '</h3>' +
+        (b.sub ? '<p class="card-sub">' + esc(b.sub) + '</p>' : '') +
+        (b.desc ? '<p class="card-desc">' + esc(b.desc) + '</p>' : '') +
+        (dist ? '<span class="walk">🚶 레니 LP바에서 <b>' + esc(dist) + '</b></span>' : '') +
+        '<div class="card-foot">' +
+          (link
+            ? '<a class="mapbtn" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" data-map="1">' +
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>' +
+                '네이버 지도 보기</a>'
+            : '<span></span>') +
+          '<span class="votes-inline">' + (b.votes > 0 ? b.votes + "표" : "아직 0표") + '</span>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+}
+
+/* 표시용 거리 문구 (카드에 그대로 노출). 서버 데이터에는 넣지 않고 화면에서 붙인다. */
+const DIST = {
+  1: "도보 3분 · 약 200m",
+  2: "도보 5분 · 약 300m",
+  3: "도보 22분 · 1.4km (차 6분)",
+  4: "도보 16분 · 1.1km (차 4분)"
+};
+
+function renderCards(){
+  grid.innerHTML = "";
+  state.items.forEach(b => {
+    b.dist = b.dist || DIST[b.no] || "";
+    grid.insertAdjacentHTML("beforeend", cardHtml(b));
+  });
+}
+
+function renderResults(){
+  const list = [...state.items].sort((a, b) => (b.votes || 0) - (a.votes || 0) || a.no - b.no);
+  const maxVotes = Math.max(1, ...list.map(b => b.votes || 0));
+  el("statPeople").textContent = String(state.totalBallots || 0);
+  const total = state.totalVotes || list.reduce((s, b) => s + (b.votes || 0), 0);
+  el("statVotes").textContent = String(total);
+  el("statItems").textContent = String(state.items.length);
+
+  const box = el("rankList");
+  if (!total) {
+    box.innerHTML = '<div class="result-empty">아직 표가 없어요. 첫 표를 남겨 주세요.</div>';
+    return;
+  }
+  let html = "", prevVotes = null, rank = 0;
+  list.forEach((b, i) => {
+    if (b.votes !== prevVotes) { rank = i + 1; prevVotes = b.votes; }
+    const width = b.votes > 0 ? Math.max(4, (b.votes / maxVotes) * 100) : 0;
+    html += '<div class="rank-row">' +
+      '<div class="rank-head">' +
+        '<span class="rank-no">' + rank + '</span>' +
+        '<span class="rank-name">' + esc(b.title) + '</span>' +
+        '<span class="rank-votes">' + (b.votes || 0) + '표</span>' +
+      '</div>' +
+      '<div class="bar"><i style="width:' + width + '%"></i></div>' +
+      (b.sub ? '<p class="rank-sub">' + esc(b.sub) + '</p>' : '') +
+    '</div>';
+  });
+  box.innerHTML = html;
+}
+
+function renderAll(){
+  renderHeader();
+  renderCards();
+  renderSelectionBar();
+  renderResults();
+}
+
+/* ---------- 토스트 ---------- */
+function toast(msg, kind){
+  const d = document.createElement("div");
+  d.className = "toast" + (kind === "bad" ? " bad" : "");
+  d.textContent = msg;
+  toastBox.appendChild(d);
+  setTimeout(() => { d.style.opacity = "0"; d.style.transition = "opacity .3s"; }, 2200);
+  setTimeout(() => d.remove(), 2600);
+}
+
+/* ---------- 선택 ---------- */
+function toggle(no){
+  if (!isOpen()) { toast("투표가 마감되었습니다.", "bad"); return; }
+  if (selected.has(no)) {
+    selected.delete(no);
+  } else {
+    if (selected.size >= state.maxVotes) {
+      toast("한 사람은 " + state.maxVotes + "곳까지 고를 수 있어요.", "bad");
+      return;
+    }
+    selected.add(no);
+  }
+  saveSelection();
+  const card = grid.querySelector('.card[data-no="' + no + '"]');
+  if (card) card.setAttribute("data-selected", selected.has(no) ? "true" : "false");
+  renderSelectionBar();
+}
+
+grid.addEventListener("click", (ev) => {
+  const mapLink = ev.target.closest("[data-map]");
+  if (mapLink) { ev.stopPropagation(); return; }  // 지도 링크는 선택 토글과 무관
+  const card = ev.target.closest(".card");
+  if (!card) return;
+  if (window.getSelection && String(window.getSelection()).trim()) return; // 드래그 선택 중이면 무시
+  toggle(Number(card.dataset.no));
+});
+grid.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Enter" && ev.key !== " ") return;
+  const card = ev.target.closest(".card");
+  if (!card) return;
+  ev.preventDefault();
+  toggle(Number(card.dataset.no));
+});
+
+/* ---------- 이름 ---------- */
+el("nameInput").value = loadName();
+el("nameInput").addEventListener("input", () => saveName(el("nameInput").value.trim()));
+
+/* ---------- 확인 모달 ---------- */
+function selectedItems(){
+  return state.items.filter(b => selected.has(b.no));
+}
+function openConfirm(){
+  if (busy) return;
+  const name = el("nameInput").value.replace(/\s+/g, " ").trim();
+  if (!name) {
+    toast("닉네임을 먼저 적어 주세요.", "bad");
+    el("nameInput").focus();
+    return;
+  }
+  if (name.length > 20) { toast("닉네임은 20자 이내로 적어 주세요.", "bad"); return; }
+  if (!selected.size) { toast("가고 싶은 곳을 한 곳 이상 골라 주세요.", "bad"); return; }
+  saveName(name);
+  el("cfName").textContent = name;
+  el("cfList").innerHTML = selectedItems().map(b =>
+    '<li>' + (b.image ? '<img src="' + esc(b.image) + '" alt="">' : '') +
+    '<span class="cfell"><b>' + esc(b.title) + '</b><small>' + esc(b.sub || "") + '</small></span></li>'
+  ).join("");
+  el("confirmModal").classList.add("show");
+  el("cfGo").disabled = false;
+}
+function closeConfirm(){
+  el("confirmModal").classList.remove("show");
+}
+
+async function submitVote(){
+  if (busy) return;
+  const name = el("nameInput").value.replace(/\s+/g, " ").trim();
+  const choices = [...selected].sort((a, b) => a - b);
+  el("cfGo").disabled = true;
+  busy = true;
+  renderSelectionBar();
+
+  if (isPreview) {
+    // 미리보기: 브라우저 안에서만 집계
+    state.items.forEach(b => { if (choices.includes(b.no)) b.votes = (b.votes || 0) + 1; });
+    state.totalBallots = (state.totalBallots || 0) + 1;
+    state.totalVotes = state.items.reduce((s, b) => s + (b.votes || 0), 0);
+    busy = false;
+    closeConfirm();
+    renderAll();
+    toast("미리보기로 반영했어요. 실제 집계는 연결 후 저장됩니다.");
+    showTab("result");
+    return;
+  }
+
+  try {
+    const data = await postVote({ round: state.round, name: name, choices: choices });
+    busy = false;
+    if (!data || data.ok === false) {
+      const code = (data && data.code) || "error";
+      if (code === "closed") {
+        closeConfirm();
+        applyState((data && data.state) || state, { keepSelection: true });
+        toast("투표가 마감되었습니다.", "bad");
+        return;
+      }
+      el("cfGo").disabled = false;
+      toast((data && data.message) || "저장하지 못했어요. 잠시 후 다시 눌러 주세요.", "bad");
+      renderSelectionBar();
+      return;
+    }
+    closeConfirm();
+    applyState(data);
+    toast(data.saved && data.saved.updated ? "재투표로 반영했어요!" : "투표 완료! 고마워요 🍽️");
+    showTab("result");
+  } catch (err) {
+    busy = false;
+    el("cfGo").disabled = false;
+    renderSelectionBar();
+    toast("연결이 잠깐 끊겼어요. 다시 눌러 주세요.", "bad");
+    showError("투표를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+  }
+}
+
+el("submitBtn").addEventListener("click", openConfirm);
+el("cfCancel").addEventListener("click", () => { closeConfirm(); });
+el("cfGo").addEventListener("click", submitVote);
+el("confirmModal").addEventListener("click", (ev) => {
+  if (ev.target === el("confirmModal")) closeConfirm();
+});
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && el("confirmModal").classList.contains("show")) closeConfirm();
+});
+
+/* ---------- 탭 ---------- */
+function showTab(which){
+  const vote = which !== "result";
+  el("paneVote").hidden = !vote;
+  el("paneResult").hidden = vote;
+  el("tabVote").setAttribute("aria-selected", vote ? "true" : "false");
+  el("tabResult").setAttribute("aria-selected", vote ? "false" : "true");
+  if (!vote) { loadState(); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+el("tabVote").addEventListener("click", () => showTab("vote"));
+el("tabResult").addEventListener("click", () => showTab("result"));
+el("backBtn").addEventListener("click", () => showTab("vote"));
+el("refreshBtn").addEventListener("click", () => { loadState(); toast("현황을 새로 불러왔어요."); });
+
+/* ---------- 연결 ---------- */
+function showError(msg){
+  el("errorText").textContent = msg;
+  el("errorBanner").classList.add("show");
+}
+function hideError(){
+  el("errorBanner").classList.remove("show");
+}
+
+async function loadState(){
+  if (isPreview) { applyState(DEFAULT_DATA, { keepSelection: true }); return; }
+  try {
+    const data = await getState();
+    if (!data || data.ok === false) throw new Error((data && data.message) || "응답을 읽지 못했습니다.");
+    applyState(data);
+    hideError();
+  } catch (err) {
+    showError("목록을 불러오지 못했습니다. 새로 고쳐 주세요.");
+  }
+}
+
+/* ---------- 시작 ---------- */
+applyState(DEFAULT_DATA, { keepSelection: true });
+selected = new Set();
+loadState();
+</script>
+</body>
+</html>
