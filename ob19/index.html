@@ -65,21 +65,19 @@
   .note{margin:22px 0 0;padding:14px 16px;border:1px solid #e7d7b4;background:#fdf6e3;border-radius:12px;color:#6d5620;font-size:13px;line-height:1.65}
   .note b{color:#5a4616}
 
-  /* ---------- quick table ---------- */
+  /* ---------- quick summary ---------- */
   section.quick{margin:26px 0 0}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
   .sec-head h2{font-family:var(--serif);font-size:19px;font-weight:700;margin:0}
   .sec-head p{margin:0;font-size:11.5px;color:var(--muted)}
-  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);box-shadow:var(--shadow)}
-  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
-  caption{caption-side:top;text-align:left;padding:0}
-  th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-  thead th{background:var(--paper-3);font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft);font-weight:700;white-space:nowrap}
-  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-  tbody th{font-weight:700;white-space:nowrap}
-  tbody th small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
-  td .sm{color:var(--muted);font-size:11.5px;display:block;margin-top:2px}
-  .nowrap{white-space:nowrap}
+  ul.ql{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:9px}
+  @media (min-width:780px){ul.ql{grid-template-columns:repeat(3,1fr);gap:12px}}
+  ul.ql>li{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+  .q-name{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.4}
+  .q-name em{font-family:var(--sans);font-style:normal;font-weight:500;font-size:11.5px;color:var(--muted)}
+  .q-row{margin:6px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.55;display:flex;gap:8px}
+  .q-row span.k{flex:none;width:34px;color:var(--muted);font-size:11.5px;padding-top:1px}
+  .q-row span.v b{font-weight:700;color:var(--ink)}
 
   /* ---------- cards ---------- */
   .grid{display:grid;grid-template-columns:1fr;gap:18px;margin:30px 0 0}
@@ -114,6 +112,7 @@
   .btn.tel{background:#fff;color:var(--accent-deep);border-color:#d9c4b9}
   .btn.tel:hover{border-color:var(--accent)}
   .btn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .btn{white-space:nowrap}
 
   /* ---------- footer ---------- */
   footer{margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.75}
@@ -138,51 +137,35 @@
 
   <p class="note">
     <b>12월 19일(토) 저녁, 앗숨 OB 모임</b> 후보 장소 세 곳입니다. 세 곳 모두 <b>12/19(토) 영업</b>하고
-    네이버 예약이 열려 있어요. 고르신 곳으로 제가 예약을 걸겠습니다. 50대 남성 세 분과 함께하는 자리라
-    <b>고기·안주가 든든한 곳</b> 위주로 골랐습니다.
+    네이버 예약이 열려 있어요. 함께하시는 세 분이 고기를 좋아하셔서 <b>고기·안주가 든든한 곳</b> 위주로 골랐습니다.
+    고르시면 바로 예약 걸겠습니다.
   </p>
 
   <section class="quick">
     <div class="sec-head">
       <h2>한눈에 보기</h2>
-      <p>좌우로 넘겨서 보세요</p>
+      <p>12/19(토) 기준</p>
     </div>
-    <div class="tablewrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">장소</th>
-            <th scope="col">12/19(토) 영업</th>
-            <th scope="col">예약 · 룸</th>
-            <th scope="col">양재역</th>
-            <th scope="col">가격대</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">느티나무식당<small>수육 · 전골</small></th>
-            <td class="nowrap">11:00–23:00<span class="sm">라스트오더 21:30</span></td>
-            <td>네이버 예약<span class="sm">룸 5~10인 · 단체석</span></td>
-            <td class="nowrap">8번 출구<span class="sm">320m · 5분</span></td>
-            <td class="nowrap">1인 1.5~2만원대<span class="sm">수육-중 39,000(3~4인)</span></td>
-          </tr>
-          <tr>
-            <th scope="row">코라테이블<small>한식 다이닝</small></th>
-            <td class="nowrap">11:00–22:00<span class="sm">브레이크 15:30–17:30 · LO 20:00</span></td>
-            <td>네이버 예약<span class="sm">6인룸 · 프라이빗룸 4·6인</span></td>
-            <td class="nowrap">7번 출구<span class="sm">157m · 2분</span></td>
-            <td class="nowrap">1인 5만원 이상<span class="sm">코스 · 단품 2~7만원</span></td>
-          </tr>
-          <tr>
-            <th scope="row">찐쭈꾸미 양재직영점<small>주꾸미 요리</small></th>
-            <td class="nowrap">11:00–24:00<span class="sm">라스트오더 23:00</span></td>
-            <td>네이버 예약<span class="sm">2~12인 · 단체석</span></td>
-            <td class="nowrap">8번 출구<span class="sm">302m · 5분</span></td>
-            <td class="nowrap">1인 2만원 안팎<span class="sm">찐쭈+삼겹 18,000</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <ul class="ql">
+      <li>
+        <div class="q-name">01 느티나무식당 <em>수육 · 전골</em></div>
+        <p class="q-row"><span class="k">영업</span><span class="v"><b>11:00–23:00</b> · LO 21:30</span></p>
+        <p class="q-row"><span class="k">예약</span><span class="v">네이버 예약 · 룸 5~10인</span></p>
+        <p class="q-row"><span class="k">가격</span><span class="v">1인 1.5~2만원대 · 수육-중 39,000</span></p>
+      </li>
+      <li>
+        <div class="q-name">02 코라테이블 <em>한식 다이닝</em></div>
+        <p class="q-row"><span class="k">영업</span><span class="v"><b>11:00–22:00</b> · LO 20:00</span></p>
+        <p class="q-row"><span class="k">예약</span><span class="v">네이버 예약 · 프라이빗룸 4·6인</span></p>
+        <p class="q-row"><span class="k">가격</span><span class="v">1인 5만원 이상 · 코스 중심</span></p>
+      </li>
+      <li>
+        <div class="q-name">03 찐쭈꾸미 <em>주꾸미 요리</em></div>
+        <p class="q-row"><span class="k">영업</span><span class="v"><b>11:00–24:00</b> · LO 23:00</span></p>
+        <p class="q-row"><span class="k">예약</span><span class="v">네이버 예약 · 2~12인</span></p>
+        <p class="q-row"><span class="k">가격</span><span class="v">1인 2만원 안팎 · 찐쭈+삼겹 18,000</span></p>
+      </li>
+    </ul>
   </section>
 
   <div class="grid">
@@ -219,6 +202,9 @@
 
           <dt>대표 메뉴</dt>
           <dd>수육-중(3~4인) 39,000 · 수육 전골 29,000<span class="sub">수육-소(1~2인) 26,000 · 수육 정식 13,000</span></dd>
+
+          <dt>전화</dt>
+          <dd>0507-1364-2191</dd>
         </dl>
 
         <p class="pick">
@@ -232,7 +218,7 @@
         </a>
         <a class="btn tel" href="tel:050713642191">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg>
-          전화 0507-1364-2191
+          전화 걸기
         </a>
       </div>
     </article>
@@ -269,6 +255,9 @@
 
           <dt>대표 메뉴</dt>
           <dd>한우 양지 온반 24,000 · 가리비 들깨 옹심이 23,000<span class="sub">무화과청 갈비찜과 버섯구이 68,000 · 점심 정찬 70,000</span></dd>
+
+          <dt>전화</dt>
+          <dd>0507-1387-1240</dd>
         </dl>
 
         <p class="pick">
@@ -282,7 +271,7 @@
         </a>
         <a class="btn tel" href="tel:050713871240">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg>
-          전화 0507-1387-1240
+          전화 걸기
         </a>
       </div>
     </article>
@@ -319,6 +308,9 @@
 
           <dt>대표 메뉴</dt>
           <dd>찐 쭈꾸미 16,000 · 찐쭈+삼겹 18,000<span class="sub">찐쭈+삼겹+깐새우 20,000 · 점심특선 덮밥 13,000~</span></dd>
+
+          <dt>전화</dt>
+          <dd>0507-1316-7237</dd>
         </dl>
 
         <p class="pick">
@@ -332,7 +324,7 @@
         </a>
         <a class="btn tel" href="tel:050713167237">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg>
-          전화 0507-1316-7237
+          전화 걸기
         </a>
       </div>
     </article>
