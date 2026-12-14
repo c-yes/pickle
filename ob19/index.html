@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f1e6">
-<title>12/19(토) 모임, 어디서 만날까 · 앗숨 OB</title>
-<meta name="description" content="12월 19일(토) 앗숨성가대 OB 송년회 장소 후보 3곳. 양재역 도보 5분 이내 느티나무식당 · 코라테이블 · 찐쭈꾸미 양재직영점.">
-<meta property="og:title" content="12/19(토) 모임, 어디서 만날까">
-<meta property="og:description" content="양재역 도보 5분 이내 3곳 — 느티나무식당 · 코라테이블 · 찐쭈꾸미 양재직영점. 영업시간·대표 메뉴·룸/단체 한눈에.">
+<title>12/19(토) OB 모임 추천 장소</title>
+<meta name="description" content="12월 19일(토) 앗숨성가대 OB 송년회 장소 3곳. 양재역 도보 5분 이내 느티나무식당 · 코라테이블 · 찐쭈꾸미 양재직영점.">
+<meta property="og:title" content="12/19(토) OB 모임 추천 장소">
+<meta property="og:description" content="양재역 도보 5분 이내 3곳 — 느티나무식당 · 코라테이블 · 찐쭈꾸미 양재직영점.">
 <meta property="og:image" content="https://c-yes.github.io/pickle/ob19/images/place-01.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
+  /* ── 12/31 페이지와 같은 값. 바꾸지 않는다. ───────────────────── */
   :root{
     --paper:#f7f1e6;
     --paper-2:#fffdf8;
@@ -33,6 +34,7 @@
     --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
@@ -43,10 +45,12 @@
       repeating-linear-gradient(90deg, rgba(160,130,90,.035) 0 1px, transparent 1px 7px),
       var(--paper);
     line-height:1.55;
+    /* 안내 페이지에는 고정 바가 없으므로 아래 여백만 조금 둔다 */
     padding-bottom:calc(34px + env(safe-area-inset-bottom));
     word-break:keep-all;
   }
   a{color:var(--accent);text-decoration:none}
+  button{font-family:inherit}
   .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
 
   /* ---------- header ---------- */
@@ -59,18 +63,17 @@
   .subtitle{font-family:var(--serif);font-weight:600;font-size:clamp(15.5px,4.2vw,18.5px);color:var(--accent-deep);letter-spacing:.01em;line-height:1.45;margin:0 0 14px}
   .meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px 12px;margin:0;color:var(--muted);font-size:13px}
   .chip-deadline{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent-deep);font-weight:700;font-size:12.5px;line-height:1.5;padding:4px 11px;border-radius:99px;white-space:nowrap}
-  .chip-deadline i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
-  .chip-status{display:inline-flex;align-items:center;gap:6px;font-weight:500}
-  .chip-status i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
 
   /* ---------- cards ---------- */
   .grid{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0 0}
   @media (min-width:720px){.grid{grid-template-columns:1fr 1fr;gap:20px}}
 
-  .card{position:relative;display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:left}
+  .card{position:relative;display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;text-align:left}
+  .card:hover{transform:translateY(-2px);border-color:#cdbda1}
 
   .photo{position:relative;background:linear-gradient(160deg,#efe6d5,#e5d9c2);aspect-ratio:720/450;overflow:hidden}
-  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+  .card:hover .photo img{transform:scale(1.02)}
   .photo .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:var(--serif);font-size:14px;color:#8b7a5f}
   .photo.noimg .fallback{display:flex}
   .photo.noimg img{display:none}
@@ -83,20 +86,13 @@
   .walk{display:inline-flex;align-items:center;gap:6px;margin:4px 0 0;align-self:flex-start;font-size:12px;font-weight:500;color:#5f5a3f;background:#f4efe0;border:1px solid #e4dcc6;padding:4px 10px;border-radius:99px}
   .walk b{font-weight:700;color:#4a4530}
   .card-foot{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .mapbtn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#fff;background:#03c75a;border-radius:10px;padding:9px 13px;text-decoration:none;line-height:1.2;box-shadow:0 2px 8px -4px rgba(3,130,60,.9)}
-  .mapbtn:hover{background:#02b351}
-  .mapbtn svg{width:12px;height:12px;fill:currentColor}
+  .mapbtn,.naver-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#fff;background:#03c75a;border-radius:10px;padding:9px 13px;text-decoration:none;line-height:1.2;box-shadow:0 2px 8px -4px rgba(3,130,60,.9)}
+  .mapbtn:hover,.naver-btn:hover{background:#02b351}
+  .mapbtn svg,.naver-btn svg{width:12px;height:12px;fill:currentColor}
+  /* 안내 모드 전용: 카드 오른쪽 아래 전화번호 (루트의 .votes-inline 자리) */
   .telbtn{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap;padding:4px 0}
   .telbtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .telbtn:hover{color:var(--accent-deep)}
-
-  .walk-note{font-size:11.5px;color:var(--muted);margin:16px 0 0;line-height:1.65}
-  .walk-note b{color:var(--ink-soft);font-weight:700}
-
-  footer.foot{margin:26px 0 0;padding:0 0 12px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.7}
-  footer.foot p{margin:0 0 4px}
-  footer.foot b{color:var(--ink-soft);font-weight:700}
-  .src{margin-top:10px;font-size:11px}
 
   @media print{
     html,body{background:#fff}
@@ -111,27 +107,26 @@
   <header class="masthead">
     <p class="eyebrow">ADSUM OB · 2026. 12. 19. SAT</p>
     <div class="rule" aria-hidden="true"></div>
-    <h1>12/19(토) 모임, 어디서 만날까</h1>
+    <h1>12/19(토) OB 모임 추천 장소</h1>
     <p class="subtitle">양재역 도보 5분 이내 · 3곳</p>
     <p class="meta">
-      <span class="chip-deadline"><i></i>12/19(토) 영업 확인 · 룸/단체 가능</span>
+      <span class="chip-deadline">12/19(토) 영업 확인 · 룸/단체 가능</span>
     </p>
   </header>
 
   <div class="grid">
 
-    <!-- 01 -->
     <article class="card">
       <div class="photo">
-        <img src="images/place-01.jpg" alt="느티나무식당 수육 정식" width="960" height="600" loading="lazy">
+        <img src="images/place-01.jpg" alt="느티나무식당 수육" width="960" height="600" loading="lazy">
         <span class="fallback">느티나무식당</span>
         <span class="num">01</span>
       </div>
       <div class="card-body">
         <h3 class="card-title">느티나무식당</h3>
         <p class="card-sub">한식 · 수육·전골</p>
-        <p class="card-desc">수육-중(3~4인) 39,000 · 수육 정식 13,000. 조용한 지하 홀에 룸 5~10인과 단체석이 있고, 브레이크타임 없이 23:00까지. 평점 4.94.</p>
-        <span class="walk">🚶 양재역 8번 출구 도보 5분 · <b>11:00–23:00</b></span>
+        <p class="card-desc">수육과 전골이 주 메뉴인 한식당. 지하 홀에 5~10인 룸이 있어 단체로 가기 좋습니다.</p>
+        <span class="walk">🚶 양재역 8번 출구 도보 5분</span>
         <div class="card-foot">
           <a class="mapbtn" href="https://m.place.naver.com/place/2060510830/home" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
@@ -141,18 +136,17 @@
       </div>
     </article>
 
-    <!-- 02 -->
     <article class="card">
       <div class="photo">
-        <img src="images/place-02.jpg" alt="코라테이블 전통주" width="960" height="600" loading="lazy">
+        <img src="images/place-02.jpg" alt="코라테이블" width="960" height="600" loading="lazy">
         <span class="fallback">코라테이블</span>
         <span class="num">02</span>
       </div>
       <div class="card-body">
         <h3 class="card-title">코라테이블</h3>
-        <p class="card-sub">한식 다이닝 &amp; 와인</p>
-        <p class="card-desc">한우 양지 온반 24,000 · 무화과청 갈비찜 68,000, 단품 2만~7만원대. 4·6인 프라이빗룸과 최대 20인 단체석. 브레이크 15:30–17:30, 22:00까지. 평점 4.9.</p>
-        <span class="walk">🚶 양재역 7번 출구 도보 2분 · <b>11:00–22:00</b></span>
+        <p class="card-sub">한식 다이닝 · 와인</p>
+        <p class="card-desc">양재역 7번 출구 바로 앞, 한식에 와인을 곁들이는 다이닝. 4·6인 프라이빗룸과 20인 단체석이 있습니다.</p>
+        <span class="walk">🚶 양재역 7번 출구 도보 2분</span>
         <div class="card-foot">
           <a class="mapbtn" href="https://m.place.naver.com/place/2071522112/home" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
@@ -162,7 +156,6 @@
       </div>
     </article>
 
-    <!-- 03 -->
     <article class="card">
       <div class="photo">
         <img src="images/place-03.jpg" alt="찐쭈꾸미 양재직영점 쭈꾸미와 삼겹살" width="960" height="600" loading="lazy">
@@ -171,9 +164,9 @@
       </div>
       <div class="card-body">
         <h3 class="card-title">찐쭈꾸미 양재직영점</h3>
-        <p class="card-sub">주꾸미 요리 · 삼겹/새우</p>
-        <p class="card-desc">찐 쭈꾸미 16,000 · 찐쭈+삼겹 18,000 · +깐새우 20,000. 2~12인 단체 예약 가능하고 브레이크타임 없이 24:00까지 열어 2차까지 이어가기 좋습니다. 평점 4.96.</p>
-        <span class="walk">🚶 양재역 8번 출구 도보 5분 · <b>11:00–24:00</b></span>
+        <p class="card-sub">주꾸미 · 삼겹살</p>
+        <p class="card-desc">쭈꾸미와 삼겹살을 함께 내는 곳. 2~12인 단체 예약이 되고 늦게까지 열어 2차로도 이어가기 좋습니다.</p>
+        <span class="walk">🚶 양재역 8번 출구 도보 5분</span>
         <div class="card-foot">
           <a class="mapbtn" href="https://m.place.naver.com/place/3765171253/home" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
@@ -184,13 +177,6 @@
     </article>
 
   </div>
-
-  <p class="walk-note">세 곳 모두 12/19(토) 영업하고 네이버 예약이 열려 있습니다. 가는 길은 <b>7번 출구</b>가 코라테이블, <b>8번 출구</b>가 느티나무식당·찐쭈꾸미 쪽입니다.</p>
-
-  <footer class="foot">
-    <p>예약은 세 곳 모두 네이버 예약으로 가능합니다. 자리만 먼저 잡아 두고 메뉴는 당일 정하셔도 됩니다.</p>
-    <p class="src">영업시간·메뉴·가격·예약 정보는 2026년 12월 14일 네이버 플레이스 기준입니다. 연말에는 영업시간이 바뀌는 곳이 있으니 예약 전에 매장에 한 번 확인하시면 좋습니다.</p>
-  </footer>
 </div>
 </body>
 </html>
