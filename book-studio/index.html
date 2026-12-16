@@ -439,11 +439,16 @@
     .brand-name{font-size:15px}
     .save-status{display:none}
     .btn{padding:7px 10px; font-size:12px}
-    .controls{padding:10px 12px 6px; gap:8px 10px}
-    .ctrl{flex:1 1 auto; min-width:0}
+    .controls{
+      flex-wrap:nowrap; align-items:flex-end; gap:12px;
+      padding:8px 12px 8px; overflow-x:auto; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .controls::-webkit-scrollbar{display:none}
+    .ctrl{flex:none; min-width:0}
     .seg button{padding:6px 9px; font-size:12px}
     .seg button small{display:none}
-    .ctrl select{width:100%; font-size:12.5px; padding-top:7px; padding-bottom:7px}
+    .ctrl select{width:auto; max-width:none; font-size:12.5px; padding-top:7px; padding-bottom:7px; padding-right:28px}
     .mobile-tabs{
       display:flex; gap:6px; padding:8px 12px; position:sticky; top:52px; z-index:35;
       background:rgba(239,233,220,.94); backdrop-filter:blur(8px);
@@ -1199,6 +1204,15 @@
     lastPages = pages;
     updatePreviewMeta(scale, pages);
     updateOverflowWarnings();
+    // 모바일 양면 등으로 가로 스크롤이 생기면 책의 가운데(책등)가 보이게 맞춘다
+    var ps = $('#previewScroll');
+    requestAnimationFrame(function(){
+      if (ps.scrollWidth > ps.clientWidth + 2){
+        ps.scrollLeft = Math.round((ps.scrollWidth - ps.clientWidth) / 2);
+      } else {
+        ps.scrollLeft = 0;
+      }
+    });
   }
 
   function buildSpreadRows(stage, pages){
