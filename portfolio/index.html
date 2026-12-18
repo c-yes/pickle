@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>손서연의 AI 미니앱 포트폴리오</title>
+<meta name="description" content="2026년 12월, 16일 동안 만든 AI 미니앱 11개. 모임 운영에서 1:1 연애디자인 컨설팅, 콘텐츠·자기관리까지 한 곳에 모은 포트폴리오.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238B5E3C'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='%23FAF8F5' font-family='Georgia,serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#FAF8F5;
+    --panel:#FFFDFA;
+    --card:#FFFFFF;
+    --ink:#231F20;
+    --ink-2:#544C49;
+    --muted:#6F6661;
+    --accent:#8B5E3C;
+    --accent-deep:#6E472B;
+    --accent-soft:#F2E8DC;
+    --line:#E6DED3;
+    --line-2:#D6CABB;
+    --pub:#41603F;
+    --pub-soft:#E7EFE2;
+    --serif:"Nanum Myeongjo","NanumMyeongjo","AppleMyungjo","Noto Serif KR","Noto Serif CJK KR",Batang,"바탕",serif;
+    --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    --shadow:0 1px 2px rgba(35,31,32,.04),0 10px 30px -22px rgba(35,31,32,.35);
+    --shadow-lg:0 2px 4px rgba(35,31,32,.05),0 26px 46px -30px rgba(35,31,32,.45);
+    --radius:16px;
+  }
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.68;
+    letter-spacing:-.005em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0 0 auto 0;height:460px;z-index:0;pointer-events:none;
+    background:radial-gradient(900px 340px at 80% -60px,rgba(139,94,60,.11),transparent 72%);
+  }
+  .wrap{position:relative;z-index:1;width:min(1120px,100% - 48px);margin:0 auto}
+
+  /* ── Hero ─────────────────────────────── */
+  .hero{padding:44px 0 38px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13.5px;color:var(--muted)}
+  .brand{color:var(--ink);font-weight:600;letter-spacing:-.01em}
+  .brand i{font-style:normal;color:var(--accent);margin:0 5px}
+  .date{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hero h1{
+    margin:34px 0 0;
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(42px,6.6vw,76px);
+    line-height:1.1;
+    letter-spacing:-.035em;
+    word-break:keep-all;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .lede{
+    margin:24px 0 0;max-width:640px;
+    font-size:clamp(16px,1.5vw,18.5px);line-height:1.72;color:var(--ink-2);word-break:keep-all;
+  }
+
+  /* ── Dashboard summary ────────────────── */
+  .dash{
+    display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.92fr);gap:40px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;
+    padding:28px 34px 30px;box-shadow:var(--shadow);
+  }
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .kpi .v{
+    font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.3vw,50px);line-height:1;
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  }
+  .kpi .v.accent{color:var(--accent)}
+  .kpi .l{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--ink-2);word-break:keep-all}
+  .formats{padding-left:36px;border-left:1px solid var(--line)}
+  .formats h2{margin:0 0 14px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+  .bars{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .bars li{display:grid;grid-template-columns:108px minmax(0,1fr) 16px;align-items:center;gap:10px;font-size:13px;line-height:1.3}
+  .bars .bl{color:var(--ink-2);white-space:nowrap}
+  .bars .bar{height:8px;border-radius:99px;background:#EFE8DD;overflow:hidden}
+  .bars .bar i{display:block;height:100%;border-radius:99px;background:var(--accent);width:var(--w)}
+  .bars li:nth-child(2) i{background:#A0714D}
+  .bars li:nth-child(3) i{background:#B58A68}
+  .bars li:nth-child(4) i{background:#8A7766}
+  .bars li:nth-child(5) i{background:#C4AE95}
+  .bars .bv{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+  /* ── Section heads ────────────────────── */
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;margin-bottom:24px}
+  .kicker{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.01em}
+  .sec-head h2{
+    margin:0;font-family:var(--serif);font-weight:700;
+    font-size:clamp(25px,3vw,34px);line-height:1.28;letter-spacing:-.02em;word-break:keep-all;
+  }
+  .sec-head .aside{margin:0;max-width:400px;font-size:14.5px;line-height:1.65;color:var(--muted);word-break:keep-all;text-align:right}
+  .count{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:8px;white-space:nowrap}
+  .count b{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+
+  /* ── Workflow ─────────────────────────── */
+  .flow-sec{padding:56px 0 6px}
+  .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .flow li{position:relative;display:flex}
+  .flow li:not(:last-child)::after{
+    content:"";position:absolute;right:-16px;top:40px;width:11px;height:11px;z-index:2;
+    border-top:1.6px solid var(--line-2);border-right:1.6px solid var(--line-2);
+    transform:rotate(45deg);
+  }
+  .step{
+    appearance:none;-webkit-appearance:none;
+    display:flex;flex-direction:column;align-items:stretch;width:100%;height:auto;
+    padding:22px 22px 18px;border:1px solid var(--line);border-radius:var(--radius);
+    background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
+    transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+  }
+  .step:hover{background:#fff;border-color:var(--line-2);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .step[aria-pressed="true"]{background:#fff;border-color:var(--accent);box-shadow:var(--shadow-lg)}
+  .step[aria-pressed="true"] .step-no{color:var(--accent-deep)}
+  .step-no{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+  .step-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+  .step-title{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.3;letter-spacing:-.015em;word-break:keep-all}
+  .step-count{flex:none;font-size:12px;font-weight:600;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:3px 10px;line-height:1.5}
+  .step-desc{margin:10px 0 0;font-size:14px;line-height:1.66;color:var(--ink-2);word-break:keep-all}
+  .step-chain{margin-top:auto;padding-top:14px;font-size:12.5px;line-height:1.5;color:var(--muted);border-top:1px dashed var(--line-2);margin-top:16px}
+
+  /* ── Apps bar ─────────────────────────── */
+  .apps-sec{padding:58px 0 30px;scroll-margin-top:16px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    appearance:none;-webkit-appearance:none;font:inherit;font-size:13.5px;line-height:1;
+    display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;
+    border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--ink-2);cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .chip .n{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .chip:hover{background:#fff}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip[aria-pressed="true"] .n{color:#E7D6C3}
+  .chip:focus-visible,.step:focus-visible,.btn-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ── Cards ────────────────────────────── */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .card{
+    display:flex;flex-direction:column;min-width:0;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease;
+    animation:cardIn .4s ease both;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .card[hidden]{display:none}
+  @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#F1ECE4;border-bottom:1px solid var(--line)}
+  .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .thumb img{transform:scale(1.025)}
+  .thumb.pos-center img{object-position:center center}
+  .thumb.pos-ribbon img{object-position:50% 42%}
+  .num{
+    position:absolute;top:12px;left:12px;min-width:32px;height:25px;padding:0 8px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(250,248,245,.93);color:var(--ink);font-family:var(--serif);font-weight:700;font-size:12.5px;
+    letter-spacing:.04em;line-height:1;box-shadow:0 1px 3px rgba(35,31,32,.14);font-variant-numeric:tabular-nums;
+  }
+  .state{
+    position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;
+    height:25px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;line-height:1;
+    box-shadow:0 1px 3px rgba(35,31,32,.12);
+  }
+  .state::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
+  .state--pub{background:var(--pub-soft);color:var(--pub)}
+  .state--priv{background:rgba(250,248,245,.93);color:var(--muted)}
+  .card-body{display:flex;flex-direction:column;flex:1;padding:18px 20px 18px}
+  .cat{margin:0;font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.01em}
+  .name{margin:6px 0 0;font-size:20px;line-height:1.35;font-weight:700;letter-spacing:-.015em;word-break:keep-all}
+  .name .em{margin-right:4px}
+  .desc{margin:9px 0 0;font-size:14px;line-height:1.66;color:var(--ink-2);word-break:keep-all}
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
+  .tags li{font-size:12px;line-height:1.5;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);white-space:nowrap}
+  .card-foot{margin-top:auto;padding-top:16px}
+  .platform{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .act{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+  .host{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .btn-open{
+    flex:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 17px;border-radius:999px;
+    background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;text-decoration:none;line-height:1;
+    box-shadow:0 8px 18px -12px rgba(139,94,60,.95);
+    transition:background .18s ease,transform .12s ease;
+  }
+  .btn-open:hover{background:var(--accent-deep)}
+  .btn-open:active{transform:translateY(1px)}
+  .btn-open .arw{font-size:13px;line-height:1}
+  .badge-private{
+    display:inline-flex;align-items:center;gap:7px;max-width:100%;
+    font-size:12.5px;line-height:1.4;color:var(--ink-2);
+    background:var(--bg);border:1px dashed var(--line-2);border-radius:9px;padding:8px 11px;
+  }
+  .badge-private::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+
+  /* ── Footer ───────────────────────────── */
+  .site-foot{
+    display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;
+    margin-top:46px;padding:24px 0 46px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);
+  }
+
+  /* ── Responsive ───────────────────────── */
+  @media (max-width:1040px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:920px){
+    .dash{grid-template-columns:minmax(0,1fr);gap:26px;padding:24px 24px 26px}
+    .formats{padding-left:0;padding-top:22px;border-left:0;border-top:1px solid var(--line)}
+    .flow{grid-template-columns:minmax(0,1fr);gap:12px}
+    .flow li:not(:last-child)::after{display:none}
+    .step{padding:20px 20px 16px}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+    .sec-head .aside{text-align:left;max-width:none}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 40px)}
+    .hero{padding:30px 0 26px}
+    .hero h1{margin-top:26px}
+    .hero .lede{margin-top:18px}
+    .dash{padding:22px 20px 24px;border-radius:18px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+    .kpi .l{font-size:13px}
+    .flow-sec{padding:44px 0 4px}
+    .apps-sec{padding:46px 0 20px}
+    .grid{grid-template-columns:minmax(0,1fr);gap:18px}
+    .filters{gap:6px}
+    .chip{min-height:44px;padding:0 13px;font-size:13px}
+    .card-body{padding:16px 18px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ── Hero ───────────────────────────────────────────── -->
+  <header class="hero">
+    <div class="topbar">
+      <span class="brand">연애디자인 <i>·</i> 손서연</span>
+      <span class="date">2026. 12.</span>
+    </div>
+    <h1>AI <em>미니앱</em><br>포트폴리오</h1>
+    <p class="lede">2026년 12월, 16일 동안 만든 미니앱 11개. 모임 운영에서 1:1 연애디자인 컨설팅, 콘텐츠·자기관리까지 — 지금도 매일 쓰고 있습니다.</p>
+  </header>
+
+  <!-- ── Dashboard summary ──────────────────────────────── -->
+  <section class="dash" aria-label="요약 지표">
+    <div class="kpis">
+      <div class="kpi">
+        <div class="v accent">11</div>
+        <div class="l">미니앱 전체</div>
+      </div>
+      <div class="kpi">
+        <div class="v">3</div>
+        <div class="l">워크플로우 단계</div>
+      </div>
+      <div class="kpi">
+        <div class="v">4</div>
+        <div class="l">공개 웹앱<br>누구나 열기</div>
+      </div>
+      <div class="kpi">
+        <div class="v">7</div>
+        <div class="l">비공개 · 앱 전용</div>
+      </div>
+    </div>
+    <div class="formats">
+      <h2>형태별 구성</h2>
+      <ul class="bars">
+        <li><span class="bl">Pickle 미니앱</span><span class="bar"><i style="--w:100%"></i></span><span class="bv">5</span></li>
+        <li><span class="bl">GitHub Pages</span><span class="bar"><i style="--w:60%"></i></span><span class="bv">3</span></li>
+        <li><span class="bl">Netlify</span><span class="bar"><i style="--w:20%"></i></span><span class="bv">1</span></li>
+        <li><span class="bl">Claude 아티팩트</span><span class="bar"><i style="--w:20%"></i></span><span class="bv">1</span></li>
+        <li><span class="bl">ChatGPT 사이트</span><span class="bar"><i style="--w:20%"></i></span><span class="bv">1</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Workflow ───────────────────────────────────────── -->
+  <section class="flow-sec" aria-labelledby="flow-title">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">워크플로우</p>
+        <h2 id="flow-title">일이 흘러가는 세 단계</h2>
+      </div>
+      <p class="aside">① 모임·유입 운영 → ② 1:1 연애디자인 컨설팅 → ③ 콘텐츠·자기관리. 단계를 누르면 그 단계의 앱만 아래에 모입니다.</p>
+    </div>
+    <ol class="flow">
+      <li>
+        <button class="step" type="button" data-filter="a" aria-pressed="false">
+          <span class="step-no">01</span>
+          <span class="step-top">
+            <span class="step-title">모임·유입 운영</span>
+            <span class="step-count">앱 4개</span>
+          </span>
+          <span class="step-desc">당근모임의 공지와 닉네임 안내, 다음 책 투표, 모임 장소 투표와 안내까지 — 회원을 맞이하고 모임을 굴리는 반복 업무를 앱으로 옮겼습니다.</span>
+          <span class="step-chain">공지·닉네임 안내 → 책·장소 투표 → 모임 안내</span>
+        </button>
+      </li>
+      <li>
+        <button class="step" type="button" data-filter="b" aria-pressed="false">
+          <span class="step-no">02</span>
+          <span class="step-top">
+            <span class="step-title">1:1 연애디자인 컨설팅</span>
+            <span class="step-count">앱 4개</span>
+          </span>
+          <span class="step-desc">회원 한 사람의 얼굴형·헤어·복장·피부 톤을 데이터로 보고 어울리는 스타일과 색을 처방합니다. 컨설팅 현장에서 바로 켜는 앱입니다.</span>
+          <span class="step-chain">얼굴형 분석 → 헤어·복장 진단 → 컬러 처방</span>
+        </button>
+      </li>
+      <li>
+        <button class="step" type="button" data-filter="c" aria-pressed="false">
+          <span class="step-no">03</span>
+          <span class="step-top">
+            <span class="step-title">콘텐츠·자기관리</span>
+            <span class="step-count">앱 3개</span>
+          </span>
+          <span class="step-desc">매일 뽑는 한 문장, 인디자인 없이 보는 책 조판, 공복·체중·식단 기록. 만들고 쓰는 일의 안쪽을 챙기는 앱입니다.</span>
+          <span class="step-chain">오늘의 문장 → 책 편집 → 건강 기록</span>
+        </button>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ── Apps ───────────────────────────────────────────── -->
+  <section class="apps-sec" id="apps" aria-labelledby="apps-title">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">앱 모아보기</p>
+        <h2 id="apps-title">내가 만든 미니앱 <span class="count" aria-live="polite"><b id="shownCount">11</b>개</span></h2>
+      </div>
+      <div class="filters" role="group" aria-label="카테고리 필터">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">11</span></button>
+        <button class="chip" type="button" data-filter="a" aria-pressed="false">① 모임·유입 운영 <span class="n">4</span></button>
+        <button class="chip" type="button" data-filter="b" aria-pressed="false">② 1:1 연애디자인 컨설팅 <span class="n">4</span></button>
+        <button class="chip" type="button" data-filter="c" aria-pressed="false">③ 콘텐츠·자기관리 <span class="n">3</span></button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- 01 -->
+      <article class="card" data-cat="a">
+        <div class="thumb">
+          <img src="images/danggeun.jpg" alt="당근관리팀 미니앱 화면 — 탭과 닉네임 미변경 정리 안내 카드">
+          <span class="num">01</span>
+          <span class="state state--priv">비공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">① 모임·유입 운영</p>
+          <h3 class="name"><span class="em">🥕</span>당근관리팀</h3>
+          <p class="desc">40·50대 싱글 소개팅 모임 운영 매니저. 응대 멘트·해시태그·주기 게시글부터 닉네임 안내 이미지, 연령대 확인, 미변경 회원 정리까지 한 화면에서 복사합니다.</p>
+          <ul class="tags">
+            <li>응대 멘트 9종</li>
+            <li>닉네임 안내 이미지</li>
+            <li>초대·문의 멘트</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">Pickle 미니앱 · 비공개</p>
+            <div class="act">
+              <span class="badge-private">앱 전용 (보기 전용 링크 연결 가능)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="card" data-cat="a">
+        <div class="thumb">
+          <img src="images/booknight.jpg" alt="책 읽는 밤 추천책 투표 웹앱 화면 — 후보 책 카드 13권">
+          <span class="num">02</span>
+          <span class="state state--pub">공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">① 모임·유입 운영</p>
+          <h3 class="name"><span class="em">🗳️</span>책 읽는 밤 — 추천책 투표</h3>
+          <p class="desc">낭독모임의 다음 책을 고르는 투표 웹앱. 후보 13권에 1인 2표, 실시간 집계와 익명 결과, 마감 시간이 지나면 자동으로 잠깁니다.</p>
+          <ul class="tags">
+            <li>후보 13권</li>
+            <li>1인 2표</li>
+            <li>마감 자동 잠금</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">Netlify · Google Sheets · Apps Script</p>
+            <div class="act">
+              <span class="host">booknight-vote.netlify.app</span>
+              <a class="btn-open" href="https://booknight-vote.netlify.app/" target="_blank" rel="noopener" aria-label="책 읽는 밤 — 추천책 투표 열어보기 (새 탭)">열어보기 <span class="arw" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="card" data-cat="a">
+        <div class="thumb">
+          <img src="images/vote-1231.jpg" alt="12/31 연말 장소 투표 페이지 화면 — 제목과 투표 입력 칸">
+          <span class="num">03</span>
+          <span class="state state--pub">공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">① 모임·유입 운영</p>
+          <h3 class="name"><span class="em">📍</span>12/31 연말 장소 투표</h3>
+          <p class="desc">송년 모임 장소 후보를 사진 카드로 훑고 1인 2곳까지 투표. 네이버 지도 직링크와 무배지 모바일 화면으로 390px에서도 깔끔하게 열립니다.</p>
+          <ul class="tags">
+            <li>사진 카드</li>
+            <li>1인 2표</li>
+            <li>네이버 지도 직링크</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">GitHub Pages · Google Sheets</p>
+            <div class="act">
+              <span class="host">c-yes.github.io/pickle</span>
+              <a class="btn-open" href="https://c-yes.github.io/pickle/" target="_blank" rel="noopener" aria-label="12/31 연말 장소 투표 열어보기 (새 탭)">열어보기 <span class="arw" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="card" data-cat="a">
+        <div class="thumb">
+          <img src="images/ob19.jpg" alt="12/19 OB 모임 장소 안내 페이지 화면 — 장소 사진 카드">
+          <span class="num">04</span>
+          <span class="state state--pub">공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">① 모임·유입 운영</p>
+          <h3 class="name"><span class="em">🍽️</span>모임 장소 안내 — 12/19 OB</h3>
+          <p class="desc">앗숨성가대 OB 송년 모임 후보 3곳을 사진 카드로 정리한 안내 페이지. 양재역 도보 5분 이내, 영업시간·전화·네이버 지도 링크를 담았습니다.</p>
+          <ul class="tags">
+            <li>후보 3곳</li>
+            <li>사진 카드</li>
+            <li>고정 템플릿</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">GitHub Pages · 고정 템플릿</p>
+            <div class="act">
+              <span class="host">c-yes.github.io/pickle/ob19</span>
+              <a class="btn-open" href="https://c-yes.github.io/pickle/ob19/" target="_blank" rel="noopener" aria-label="모임 장소 안내 — 12/19 OB 열어보기 (새 탭)">열어보기 <span class="arw" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="card" data-cat="b">
+        <div class="thumb">
+          <img src="images/style-match.jpg" alt="연애디자인 스타일 매칭 미니앱 화면 — 얼굴형·이마·모질 조건 선택">
+          <span class="num">05</span>
+          <span class="state state--priv">비공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">② 1:1 연애디자인 컨설팅</p>
+          <h3 class="name"><span class="em">🪞</span>연애디자인 스타일 매칭</h3>
+          <p class="desc">5축 태그 점수 엔진으로 40대 남성 헤어 10종을 추천. 얼굴형·이마·모질을 고르면 TOP 3 적합도와 미용실 주문 문구까지 만들어 줍니다.</p>
+          <ul class="tags">
+            <li>헤어 10종</li>
+            <li>5축 점수 엔진</li>
+            <li>미용실 주문 문구</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">Pickle 미니앱 · 비공개</p>
+            <div class="act">
+              <span class="badge-private">앱 전용 (보기 전용 링크 연결 가능)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="card" data-cat="b">
+        <div class="thumb">
+          <img src="images/color-match.jpg" alt="연애디자인 컬러 매칭 처방전 화면 — BEST 3 상의 색과 추천 아이무티 배색">
+          <span class="num">06</span>
+          <span class="state state--priv">비공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">② 1:1 연애디자인 컨설팅</p>
+          <h3 class="name"><span class="em">🎨</span>연애디자인 컬러 매칭</h3>
+          <p class="desc">1:1 퍼스널컬러 상의 드레이핑 앱. 2분할·4분할로 색을 바꿔 보며 CIELAB 참고 의견을 받고, 얼굴을 포함한 처방전 한 장으로 저장합니다.</p>
+          <ul class="tags">
+            <li>24색 팔레트</li>
+            <li>2·4분할 비교</li>
+            <li>처방전 저장</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">Pickle 미니앱 · 비공개</p>
+            <div class="act">
+              <span class="badge-private">앱 전용 (보기 전용 링크 연결 가능)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 -->
+      <article class="card" data-cat="b">
+        <div class="thumb">
+          <img src="images/outfit-diagnosis.jpg" alt="소개팅 복장 스타일 진단 미니앱 화면 — 키·체형·무드·얼굴 인상 선택">
+          <span class="num">07</span>
+          <span class="state state--priv">비공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">② 1:1 연애디자인 컨설팅</p>
+          <h3 class="name"><span class="em">👔</span>소개팅 복장 스타일 진단</h3>
+          <p class="desc">키·체형·무드만 알려 주면 40대 남성 소개팅 복장 15종에서 어울리는 스타일 세 가지를 골라 처방합니다.</p>
+          <ul class="tags">
+            <li>15 스타일</li>
+            <li>3축 매칭</li>
+            <li>추천 3가지</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">Pickle 미니앱 · 비공개</p>
+            <div class="act">
+              <span class="badge-private">앱 전용 (보기 전용 링크 연결 가능)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 -->
+      <article class="card" data-cat="b">
+        <div class="thumb">
+          <img src="images/hair-guide.jpg" alt="소개팅 헤어 가이드 사이트 화면 — 사진으로 추천받기">
+          <span class="num">08</span>
+          <span class="state state--priv">비공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">② 1:1 연애디자인 컨설팅</p>
+          <h3 class="name"><span class="em">💇‍♂️</span>소개팅 헤어 가이드</h3>
+          <p class="desc">사진 한 장으로 얼굴형을 분석해, 40대 소개팅용 헤어 18종(남 11·여 7) 중 어울리는 스타일을 추천하는 정적 사이트. MediaPipe로 브라우저에서 바로 분석합니다.</p>
+          <ul class="tags">
+            <li>얼굴형 분석</li>
+            <li>헤어 DB 18종</li>
+            <li>MediaPipe</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">ChatGPT 정적 사이트 · 비공개</p>
+            <div class="act">
+              <span class="badge-private">앱 전용 (보기 전용 링크 연결 가능)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 09 -->
+      <article class="card" data-cat="c">
+        <div class="thumb pos-ribbon">
+          <img src="images/heart-note.jpg" alt="연애디자인 마음 쪽지 미니앱 화면 — 리본 묶인 종이 롤과 4색 미니 롤">
+          <span class="num">09</span>
+          <span class="state state--priv">비공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">③ 콘텐츠·자기관리</p>
+          <h3 class="name"><span class="em">🎀</span>연애디자인 마음 쪽지</h3>
+          <p class="desc">리본 묶인 종이 롤을 스르륵 풀면 하루 한 문장이 가로로 펼쳐지는 감성 쪽지 앱. 설렘·관계·일상·나, 네 가지 색의 롤이 놓여 있습니다.</p>
+          <ul class="tags">
+            <li>리본 종이 롤</li>
+            <li>하루 한 문장</li>
+            <li>4색 카테고리</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">Pickle 미니앱 · 비공개</p>
+            <div class="act">
+              <span class="badge-private">앱 전용 (보기 전용 링크 연결 가능)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="card" data-cat="c">
+        <div class="thumb">
+          <img src="images/book-studio.jpg" alt="북 디자인 스튜디오 화면 — 왼쪽 편집 패널과 책 펼침면 미리보기">
+          <span class="num">10</span>
+          <span class="state state--pub">공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">③ 콘텐츠·자기관리</p>
+          <h3 class="name"><span class="em">📚</span>북 디자인 스튜디오</h3>
+          <p class="desc">인디자인 없이 판형·표지·내지 여백을 실시간으로 미리보는 웹 에디터. 《삼켜진 말들》과 《소개팅 바이블》을 오가며 조판을 확인하고 인쇄·PDF로 저장합니다.</p>
+          <ul class="tags">
+            <li>판형 4종</li>
+            <li>표지·내지 미리보기</li>
+            <li>인쇄·PDF</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">GitHub Pages · 웹 에디터</p>
+            <div class="act">
+              <span class="host">c-yes.github.io/pickle/book-studio</span>
+              <a class="btn-open" href="https://c-yes.github.io/pickle/book-studio/" target="_blank" rel="noopener" aria-label="북 디자인 스튜디오 열어보기 (새 탭)">열어보기 <span class="arw" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="card" data-cat="c">
+        <div class="thumb pos-center">
+          <img src="images/mombom.jpg" alt="몸에봄 개인 건강 대시보드 화면 — 오늘의 기록과 체중 입력">
+          <span class="num">11</span>
+          <span class="state state--priv">비공개</span>
+        </div>
+        <div class="card-body">
+          <p class="cat">③ 콘텐츠·자기관리</p>
+          <h3 class="name"><span class="em">🌿</span>몸에봄</h3>
+          <p class="desc">공복 시간·체중·식단을 기록하는 개인 건강 대시보드. 메니에르 식단 주의 음식 61개, 7일·월간 차트, 백업과 복원까지 담았습니다.</p>
+          <ul class="tags">
+            <li>공복·체중 기록</li>
+            <li>메니에르 식단 61개</li>
+            <li>7일·월간 차트</li>
+          </ul>
+          <div class="card-foot">
+            <p class="platform">Claude 아티팩트 · 비공개</p>
+            <div class="act">
+              <span class="badge-private">앱 전용 (보기 전용 링크 연결 가능)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <span>손서연 · 연애디자인</span>
+    <span>AI 미니앱 포트폴리오 · 2026년 12월 기준</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var controls = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var countEl = document.getElementById('shownCount');
+  var appsEl = document.getElementById('apps');
+
+  function apply(filter) {
+    controls.forEach(function (c) {
+      var on = c.getAttribute('data-filter') === filter;
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var shown = 0;
+    cards.forEach(function (card) {
+      var on = filter === 'all' || card.getAttribute('data-cat') === filter;
+      card.hidden = !on;
+      if (on) shown++;
+    });
+    countEl.textContent = String(shown);
+  }
+
+  controls.forEach(function (c) {
+    c.addEventListener('click', function () {
+      apply(c.getAttribute('data-filter'));
+      if (c.classList.contains('step')) {
+        appsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  apply('all');
+})();
+</script>
+</body>
+</html>
